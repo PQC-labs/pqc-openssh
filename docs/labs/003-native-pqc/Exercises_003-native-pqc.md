@@ -140,17 +140,17 @@ done
 
 ## Exercise 7 (advanced) – When there is no common algorithm
 
-Start the Lab 001 server (packaged OpenSSH 9.6p1, host port 2222 — it can run alongside this lab):
+Start the Lab 001 server (packaged OpenSSH 9.6p1, host port 2222 — it can run alongside this lab). The commands in this exercise run from **this lab's directory** (`labs/003-native-pqc`), like the previous exercises:
 
 ```bash
-docker compose -f labs/001-docker-laboratory/docker-compose.yml up -d
+docker compose -f ../001-docker-laboratory/docker-compose.yml up -d
 ```
 
-(runs from the repository root). Then, still from the **repository root**, use a throwaway container of this lab's compiled client to force ML-KEM against that packaged server. The private key is mounted read-only at `/keys`, `--network host` makes `localhost:2222` reach the Lab 001 server, and `--entrypoint` replaces the image's interactive shell with the compiled `ssh`:
+Then use a throwaway container of this lab's compiled client to force ML-KEM against that packaged server. The private key is mounted read-only at `/keys`, `--network host` makes `localhost:2222` reach the Lab 001 server, and `--entrypoint` replaces the image's interactive shell with the compiled `ssh`:
 
 ```bash
 docker run --rm --network host \
-    -v "$PWD/docker/keys:/keys:ro" \
+    -v "$PWD/../../docker/keys:/keys:ro" \
     --entrypoint /opt/openssh/bin/ssh \
     pqc_lab003-openssh-client \
     -vv -p 2222 -o KexAlgorithms=mlkem768x25519-sha256 \
@@ -169,7 +169,7 @@ Unable to negotiate with 127.0.0.1 port 2222: no matching key exchange method fo
 Clean up Lab 001 afterwards:
 
 ```bash
-docker compose -f labs/001-docker-laboratory/docker-compose.yml down
+docker compose -f ../001-docker-laboratory/docker-compose.yml down
 ```
 
 ---
