@@ -4,7 +4,7 @@
 
 Create a minimal, reproducible Docker laboratory for experimenting with OpenSSH.
 
-This experiment establishes the common laboratory environment used throughout the repository and serves as the foundation for all subsequent Post-Quantum Cryptography experiments.
+This lab establishes the common laboratory environment used throughout the repository.
 
 ---
 
@@ -133,12 +133,6 @@ This directory is shared with other experiments in the repository. The key pair 
 ## Expected Outcome
 
 A fully reproducible Docker-based OpenSSH laboratory capable of establishing authenticated SSH sessions.
-
-This environment is reused by later experiments involving:
-
-- OpenSSH source compilation
-- Native Post-Quantum Key Exchange
-- Key Exchange benchmarking
 
 ---
 

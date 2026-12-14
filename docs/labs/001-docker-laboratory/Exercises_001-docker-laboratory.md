@@ -98,7 +98,7 @@ sntrup761x25519-sha512@openssh.com
 **What to check:**
 - The legacy elliptic-curve KEX algorithms are present.
 - The pre-quantum hybrid algorithms (`sntrup761x25519-sha512`) are available in this OpenSSH build.
-- Note which algorithms are *not* present yet (ML-KEM hybrid KEX is introduced in newer OpenSSH releases; that is what experiments 002–004 will validate after compiling OpenSSH 10.x from source).
+- Note which algorithms are *not* present in this build (e.g. ML-KEM hybrid KEX, which is introduced in newer OpenSSH releases).
 
 ---
 
@@ -225,4 +225,4 @@ By the end of these exercises you should be able to:
 - Explain which OpenSSH version and algorithms are available in the base Ubuntu build.
 - Confirm that the server only accepts public key authentication and does not allow root or password login.
 
-These results establish the baseline that experiments 002–004 will improve upon by compiling OpenSSH 10.x from source and validating native Post-Quantum Key Exchange.
+Together, these exercises provide a verified baseline for this Docker OpenSSH laboratory.
