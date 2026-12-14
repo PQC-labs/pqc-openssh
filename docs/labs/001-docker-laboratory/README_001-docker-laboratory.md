@@ -28,7 +28,7 @@ Host Ubuntu 24.04
 Docker Engine
         │
         ▼
-Docker Network (pqc-openssh-net)
+Docker Network (pqc-net)
         │
  ┌──────────────┐      SSH      ┌──────────────┐
  │ ssh-client   │ <-----------> │ ssh-server   │

@@ -29,7 +29,7 @@ Phase 1:
 First, we build the image using the script: ./build-openssh.sh
 Then we create the container: ./run-sshd.sh
 
-See the documentation in docs/experiments/002-openssh-build for the results and the issues encountered.
+See the documentation in docs/labs/002-openssh-build/README_002-openssh-build.md for the results and the issues encountered.
 
 ## Validation
 
@@ -73,7 +73,7 @@ This directory is shared with other experiments in the repository.
 ## Related Documentation
 
 - Repository README
-- `docs/experiments/002-openssh-build.md`
+- `docs/labs/002-openssh-build/README_002-openssh-build.md`
 
 ---
 

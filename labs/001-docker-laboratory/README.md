@@ -139,7 +139,7 @@ This environment is reused by later experiments involving:
 ## Related Documentation
 
 - Repository README
-- `docs/experiments/001-docker-laboratory.md`
+- `docs/labs/001-docker-laboratory/README_001-docker-laboratory.md`
 
 ---
 

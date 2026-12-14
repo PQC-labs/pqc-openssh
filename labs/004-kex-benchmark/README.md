@@ -82,7 +82,7 @@ mlkem768x25519-sha256
 ## Related Documentation
 
 - Repository README
-- `docs/experiments/004-kex-benchmark.md`
+- `docs/labs/004-kex-benchmark/README_004-kex-benchmark.md`
 
 ---
 

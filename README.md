@@ -32,7 +32,7 @@ pqc-openssh
 │
 ├── docker/                Shared Docker resources
 ├── docs/                  Technical documentation
-├── experiments/           Independent laboratory experiments
+├── labs/           Independent laboratory experiments
 ├── results/               Global project results
 ├── scripts/               Shared utility scripts
 └── README.md
@@ -54,7 +54,7 @@ Each experiment is completely independent and includes its own environment, exec
 Detailed documentation is available under:
 
 ```
-docs/experiments/
+docs/labs/
 ```
 
 ---
@@ -87,7 +87,7 @@ cd pqc-openssh
 Run one of the experiments:
 
 ```bash
-cd experiments/004-kex-benchmark
+cd labs/004-kex-benchmark
 
 docker compose up -d
 ```
@@ -154,14 +154,19 @@ Project documentation is organized as follows:
 ```
 docs/
 │
-├── experiments/
-│     ├── 001-laboratory.md
-│     ├── 002-openssh-build.md
-│     ├── 003-native-pqc.md
-│     └── 004-kex-benchmark.md
+├── labs/
+│     ├── 001-docker-laboratory/
+│     │     ├── README_001-docker-laboratory.md
+│     │     └── Exercises_001-docker-laboratory.md
+│     ├── 002-openssh-build/
+│     │     └── README_002-openssh-build.md
+│     ├── 003-native-pqc/
+│     │     └── README_003-native-pqc.md
+│     └── 004-kex-benchmark/
+│           └── README_004-kex-benchmark.md
 │
 └── scripts/
-│     ├── 001-Baseline Collection.md
+      └── Baseline-Collection.md
 
 ```
 

@@ -50,7 +50,7 @@ researcher@server:~$
 ## Related Documentation
 
 - Repository README
-- `docs/experiments/003-native-pqc.md`
+- `docs/labs/003-native-pqc/README_003-native-pqc.md`
 
 ---
 
