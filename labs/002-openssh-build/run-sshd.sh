@@ -3,6 +3,11 @@ set -e
 
 IMAGE=pqc_lab002-openssh-build
 CONTAINER=pqc_lab002-openssh-build
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+# Key path relative to wherever the user launched this script from, so the
+# suggested ssh command below works from any directory (repo root, lab dir, ...)
+KEY_PATH="$(realpath --relative-to="$PWD" "${REPO_ROOT}/docker/keys/id_ed25519")"
 # Host port 2225 (container port 2222): distinct from Lab 001's host port 2222
 # so both labs can coexist and their known_hosts entries do not collide.
 HOST_PORT=2225
@@ -24,4 +29,4 @@ echo "[+] Container running. Useful checks:"
 echo "    docker logs ${CONTAINER}"
 echo "    docker exec ${CONTAINER} /opt/openssh/bin/ssh -V"
 echo "    docker exec ${CONTAINER} /opt/openssh/bin/ssh -Q kex | grep mlkem"
-echo "    ssh -p ${HOST_PORT} -i docker/keys/id_ed25519 researcher@localhost"
+echo "    ssh -p ${HOST_PORT} -i ${KEY_PATH} researcher@localhost"
