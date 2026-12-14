@@ -165,7 +165,8 @@ docs/
 │     │     ├── README_001-docker-laboratory.md
 │     │     └── Exercises_001-docker-laboratory.md
 │     ├── 002-openssh-build/
-│     │     └── README_002-openssh-build.md
+│     │     ├── README_002-openssh-build.md
+│     │     └── Exercises_002-openssh-build.md
 │     ├── 003-native-pqc/
 │     │     └── README_003-native-pqc.md
 │     └── 004-kex-benchmark/

@@ -94,6 +94,7 @@ This directory is shared with other experiments in the repository. The keys are 
 
 - Repository README
 - `docs/labs/002-openssh-build/README_002-openssh-build.md`
+- `docs/labs/002-openssh-build/Exercises_002-openssh-build.md`
 
 ---
 
