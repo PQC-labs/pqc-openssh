@@ -1,4 +1,4 @@
-# Exercises – Experiment 001
+# Exercises – Lab 001
 
 Practical hands-on exercises to validate the Docker OpenSSH laboratory after setup.
 
