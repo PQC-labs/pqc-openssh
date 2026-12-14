@@ -53,7 +53,7 @@ docker/
 
 ## Running the Laboratory
 
-First, generate the shared lab SSH keys (once, from the repository root; the keys are not shipped in the repository):
+First, generate the shared lab SSH keys (once; the keys are not shipped in the repository):
 
 ```bash
 ../../scripts/generate-keys.sh

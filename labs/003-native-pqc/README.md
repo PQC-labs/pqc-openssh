@@ -8,7 +8,7 @@ The experiment focuses on observing and validating the negotiated key exchange a
 
 ## Running the Laboratory
 
-First, generate the shared lab SSH keys (once, from the repository root; they are not shipped in the repository):
+First, generate the shared lab SSH keys (once; they are not shipped in the repository):
 
 ```bash
 ../../scripts/generate-keys.sh
