@@ -8,11 +8,9 @@ Date: July 2026
 
 # 1. Objective
 
-The purpose of this experiment was to build a recent version of OpenSSH from its official source code instead of relying on the version provided by the Ubuntu package repositories.
+The purpose of this lab was to build a recent version of OpenSSH from its official source code instead of relying on the version provided by the Ubuntu package repositories (OpenSSH 9.6p1, used as the baseline in Lab 001).
 
-This experiment provides a controlled environment where future Post-Quantum Cryptography (PQC) features can be evaluated independently of the operating system distribution.
-
-The resulting Docker image will be reused during subsequent experiments.
+Compiling OpenSSH 10.0p2 from source makes it possible to see which algorithms the newer release adds — notably the ML-KEM hybrid key exchange — and compare them directly with the packaged baseline from Lab 001.
 
 # 2. Motivation
 
@@ -49,16 +47,26 @@ Installation prefix
 
 The system OpenSSH installation remains untouched.
 
+## Version decision (2026-12-14)
+
+- Component: OpenSSH
+- Version: 10.0p2
+- Source: official tarball (https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.0p2.tar.gz)
+- Reason: 10.0p2 is the bugfix update of the 10.0p1 series and matches the version declared throughout this documentation.
+- Resolved inconsistency: the Dockerfile previously downloaded openssh-10.0p1.tar.gz while this document described version 10.0p2; the Dockerfile and the build example below now use 10.0p2.
+
 # 4. Building OpenSSH
 
 The official OpenSSH Portable source archive was downloaded from OpenBSD.
 
 Example:
 
-wget https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.0p1.tar.gz
-tar xzf openssh-10.0p1.tar.gz
+wget https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.0p2.tar.gz
+tar xzf openssh-10.0p2.tar.gz
 
-cd openssh-10.0p1
+cd openssh-*
+
+Note: `openssh-10.0p2.tar.gz` extracts to an `openssh-10.0p1/` directory (upstream naming quirk; the sources inside report `OpenSSH_10.0p2`), hence the glob above instead of a hardcoded `cd openssh-10.0p2`.
 
 ./configure \
     --prefix=/opt/openssh \
@@ -86,7 +94,7 @@ server configuration
 host keys
 public key authentication
 
-Unlike Experiment 001, this image is intended exclusively for OpenSSH development and protocol analysis.
+Unlike Lab 001, which uses the OpenSSH version packaged by Ubuntu, this image contains OpenSSH compiled from source under `/opt/openssh` (client and server binaries in a single image), intended for OpenSSH development and protocol analysis.
 
 # 6. SSH Server Configuration
 
@@ -128,9 +136,9 @@ unlocked password database entry
 .ssh directory
 authorized_keys
 
-The public key generated during Experiment 001 was copied into the container.
+The shared lab public key (`docker/keys/authorized_keys`, generated locally with `scripts/generate-keys.sh` and synced by `build-openssh.sh`) was copied into the container.
 
-This allows using exactly the same client identity throughout the project.
+This allows using exactly the same client identity as in Lab 001.
 
 # 8. Host Keys
 
@@ -149,9 +157,9 @@ This guarantees the server always starts with valid host keys.
 
 # 9. Public Key Authentication
 
-The existing ED25519 key pair from Experiment 001 was reused.
+The shared lab ED25519 key pair (`docker/keys/`, generated locally with `scripts/generate-keys.sh`) was reused.
 
-Authentication was verified using:
+With the container started by `run-sshd.sh` (published on host port 2222), authentication from the repository root was verified using:
 
 ssh \
     -p 2222 \
@@ -210,32 +218,13 @@ isolated Docker image
 reproducible build
 public key authentication
 custom server configuration
-reusable environment for future PQC experiments
 
 The resulting image provides a clean platform for protocol analysis without modifying the host operating system.
 
 # 13. Conclusions
 
-Experiment 002 establishes a modern OpenSSH environment independent of the Ubuntu packages.
+Lab 002 establishes a modern OpenSSH environment independent of the Ubuntu packages.
 
-This environment exposes the latest hybrid key exchange algorithms already integrated into OpenSSH, including ML-KEM.
+This environment exposes the latest hybrid key exchange algorithms already integrated into OpenSSH, including ML-KEM (`mlkem768x25519-sha256`), which the packaged OpenSSH 9.6p1 baseline from Lab 001 does not offer. Comparing `ssh -Q kex` output between the two builds makes the new algorithms directly visible.
 
-Having a reproducible build also enables future experiments involving:
-
-algorithm selection
-protocol negotiation
-packet capture
-benchmarking
-interoperability testing
-Open Quantum Safe integration
-
-# 14. Next Experiment
-
-The next experiment focuses on analysing the negotiated key exchange algorithms during SSH connections.
-
-Particular attention will be given to the new hybrid mechanisms:
-
-sntrup761x25519-sha512
-mlkem768x25519-sha256
-
-These algorithms will be validated through verbose SSH sessions, packet captures and protocol inspection to understand how OpenSSH negotiates post-quantum hybrid key exchange in practice.
+Having a reproducible build also enables studying, within this lab, algorithm selection and protocol negotiation with a fixed, documented OpenSSH version.

@@ -14,8 +14,8 @@ cp "${REPO_ROOT}/docker/keys/authorized_keys" "${SCRIPT_DIR}/keys/authorized_key
 echo "[+] Building OpenSSH laboratory image"
 
 docker build \
-    -t ${IMAGE} \
-    -f Dockerfile \
-    .
+    -t "${IMAGE}" \
+    -f "${SCRIPT_DIR}/Dockerfile" \
+    "${SCRIPT_DIR}"
 
 echo "[+] Build complete"

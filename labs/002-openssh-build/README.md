@@ -2,10 +2,12 @@
 
 ## Objective
 
-Build OpenSSH from source inside a controlled Ubuntu 24.04 environment.
+Build OpenSSH 10.0p2 from source inside a controlled Ubuntu 24.04 environment.
 
-This experiment prepares the environment required for future post-quantum
-cryptography integration.
+Lab 001 used the OpenSSH version packaged by Ubuntu (9.6p1). This lab compiles
+OpenSSH 10.0p2 from its official source tarball so you can see which algorithms
+the newer release adds — notably the ML-KEM hybrid key exchange — and compare
+them with the packaged baseline.
 
 ## Current status
 
@@ -22,15 +24,35 @@ Phase 1:
 /opt/openssh/bin/ssh-keygen
 
 /opt/openssh/sbin/sshd
-````
+```
 
 ## Deployment
+
+If the Lab 001 containers are still running, stop them first (`docker compose down` in `labs/001-docker-laboratory/`): both labs publish the server on host port 2222, so they cannot run at the same time.
 
 First, we build the image using the script: ./build-openssh.sh
 
 The build script generates the shared lab keys if needed (`scripts/generate-keys.sh`) and syncs `authorized_keys` into `./keys/` before building — the private key is never shipped in the repository.
 
-Then we create the container: ./run-sshd.sh
+Then we start the container in detached mode, publishing the compiled `sshd` on host port 2222: ./run-sshd.sh
+
+From the repository root, connect to the compiled server with the shared lab key:
+
+```bash
+ssh -p 2222 -i docker/keys/id_ed25519 researcher@localhost
+```
+
+To compare the compiled client with the packaged baseline from Lab 001, list the key exchange algorithms of both builds:
+
+```bash
+# Compiled OpenSSH 10.0p2 (this lab)
+docker exec pqc_lab002-openssh-build /opt/openssh/bin/ssh -Q kex | grep mlkem
+
+# Packaged OpenSSH 9.6p1 (Lab 001's client image)
+docker run --rm pqc_lab001-openssh-client ssh -Q kex | grep mlkem || true
+```
+
+The first command shows the ML-KEM hybrid algorithm; the second finds nothing in the older packaged build used in Lab 001. (Your host's own `ssh` may be newer than 9.6p1, so compare against the Lab 001 image, not the host.)
 
 See the documentation in docs/labs/002-openssh-build/README_002-openssh-build.md for the results and the issues encountered.
 
@@ -49,17 +71,12 @@ The server uses:
 
 ## Components
 
-### Client
+### Single container image
 
-- Ubuntu 24.04
-- OpenSSH Client
-- Shared SSH private key
-
-### Server
-
-- Ubuntu 24.04
-- OpenSSH Server
-- Public key authentication
+- Ubuntu 24.04 base
+- OpenSSH 10.0p2 compiled from source under `/opt/openssh` (client and server binaries in the same image)
+- Compiled `sshd` published on host port 2222 by `run-sshd.sh`
+- Public key authentication with the shared lab key (generated locally, see Shared Resources)
 
 ---
 
