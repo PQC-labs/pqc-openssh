@@ -19,4 +19,4 @@ chown -R researcher:researcher /home/researcher/.ssh
 chmod 700 /home/researcher/.ssh
 chmod 600 /home/researcher/.ssh/authorized_keys
 
-exec /opt/openssh/sbin/sshd -D -e
+exec /opt/openssh/sbin/sshd -D -e -f /opt/openssh/etc/sshd_config

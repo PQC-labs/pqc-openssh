@@ -14,4 +14,5 @@ AuthorizedKeysFile .ssh/authorized_keys
 
 Subsystem sftp internal-sftp
 
-LogLevel DEBUG3
+# INFO (not Lab 003's DEBUG3): avoid verbose-log overhead perturbing the timings
+LogLevel INFO

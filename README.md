@@ -171,7 +171,8 @@ docs/
 │     │     ├── README_003-native-pqc.md
 │     │     └── Exercises_003-native-pqc.md
 │     └── 004-kex-benchmark/
-│           └── README_004-kex-benchmark.md
+│           ├── README_004-kex-benchmark.md
+│           └── Exercises_004-kex-benchmark.md
 │
 └── scripts/
       ├── Baseline-Collection.md
