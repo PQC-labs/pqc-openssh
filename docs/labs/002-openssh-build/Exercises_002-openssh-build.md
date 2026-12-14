@@ -39,6 +39,14 @@ Server listening on 0.0.0.0 port 2222.
 Server listening on :: port 2222.
 ```
 
+**Host-key note:** Lab 001 and Lab 002 both publish their server on `localhost:2222`, but each image has its own host key. After switching labs, SSH may therefore report `REMOTE HOST IDENTIFICATION HAS CHANGED!` for `[localhost]:2222` — this is expected in this laboratory (not an attack), because the server behind the same address is now a different container. Remove the stale entry and reconnect:
+
+```bash
+ssh-keygen -f ~/.ssh/known_hosts -R '[localhost]:2222'
+```
+
+Then accept the new host key on the next connection (you can verify the fingerprint beforehand with `docker exec pqc_lab002-openssh-build /opt/openssh/bin/ssh-keygen -lf /opt/openssh/etc/ssh_host_ed25519_key.pub`).
+
 **Context reminder:** `docker exec …` commands are run from the **host**, never from inside a container (there is no `docker` CLI inside). These exercises say explicitly where each command runs.
 
 The packaged-baseline commands below use Lab 001's client image (`pqc_lab001-openssh-client`). If that image does not exist yet on your machine, build it first without starting anything:
