@@ -112,10 +112,10 @@ Supported is not the same as enabled by default. From the **host**, compare the 
 
 ```bash
 # Compiled OpenSSH 10.0p2
-docker exec pqc_lab002-openssh-build /opt/openssh/bin/ssh -G localhost | grep '^kexalgorithms'
+docker exec pqc_lab002-openssh-build /opt/openssh/bin/ssh -o RequestTTY=no -G localhost | grep '^kexalgorithms'
 
 # Packaged OpenSSH 9.6p1
-docker run --rm pqc_lab001-openssh-client ssh -G localhost | grep '^kexalgorithms'
+docker run --rm pqc_lab001-openssh-client ssh -o RequestTTY=no -G localhost | grep '^kexalgorithms'
 ```
 
 **Expected result (beginning of each list):**
@@ -140,8 +140,8 @@ kexalgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sh
 From the **host**:
 
 ```bash
-docker exec pqc_lab002-openssh-build /opt/openssh/bin/ssh -G localhost | grep -E '^(ciphers|macs) '
-docker run --rm pqc_lab001-openssh-client ssh -G localhost | grep -E '^(ciphers|macs) '
+docker exec pqc_lab002-openssh-build /opt/openssh/bin/ssh -o RequestTTY=no -G localhost | grep -E '^(ciphers|macs) '
+docker run --rm pqc_lab001-openssh-client ssh -o RequestTTY=no -G localhost | grep -E '^(ciphers|macs) '
 ```
 
 **What to check:**
