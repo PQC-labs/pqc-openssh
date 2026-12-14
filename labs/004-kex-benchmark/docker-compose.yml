@@ -4,6 +4,7 @@ services:
     build:
       context: ./server
     image: pqc_lab004-openssh-kex-benchmark-server
+    pull_policy: build
     container_name: pqc_lab004-openssh-kex-benchmark-server
     hostname: server
 
@@ -20,6 +21,7 @@ services:
     build:
       context: ./client
     image: pqc_lab004-openssh-kex-benchmark-client
+    pull_policy: build
     container_name: pqc_lab004-openssh-kex-benchmark-client
     hostname: client
 

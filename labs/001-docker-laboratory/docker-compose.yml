@@ -4,6 +4,7 @@ services:
     build:
       context: ./server
     image: pqc_lab001-openssh-server:latest
+    pull_policy: build
     container_name: pqc_lab001-openssh-server
     hostname: server
     networks:
@@ -19,6 +20,7 @@ services:
       context: ./client
 
     image: pqc_lab001-openssh-client:latest
+    pull_policy: build
     container_name: pqc_lab001-openssh-client
     hostname: client
 
