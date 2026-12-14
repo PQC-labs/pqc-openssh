@@ -124,7 +124,9 @@ chacha20-poly1305@openssh.com
 
 **What to check:**
 - Modern authenticated encryption ciphers (AES-GCM, ChaCha20-Poly1305) are available.
-- Legacy ciphers (e.g. `3des-cbc`, `blowfish-cbc`) should not appear in a modern Ubuntu OpenSSH build.
+- `ssh -Q cipher` lists every cipher this OpenSSH build *supports* (was compiled with), including legacy ones kept for interoperability — so a legacy cipher such as `3des-cbc` **will** appear in this list. Presence here does **not** mean it is enabled by default or negotiated. Truly removed algorithms (e.g. `blowfish-cbc`, `arcfour*`) will not appear at all.
+- To see the ciphers actually enabled by default, run: `ssh -G server | grep '^ciphers '` — `3des-cbc` must **not** be in that default list.
+- To see the cipher negotiated for a given connection, use a verbose connection (`ssh -vv` in Exercise 6) and look for the `cipher:` line.
 
 ---
 
@@ -147,7 +149,9 @@ hmac-sha1
 
 **What to check:**
 - Modern SHA-2 based MACs are present.
-- Legacy `hmac-md5` should not be present.
+- As with ciphers (Exercise 4), `ssh -Q mac` lists every MAC this build *supports*, including legacy `hmac-md5`, `hmac-md5-96` and `hmac-sha1` kept for interoperability — so they **will** appear in the `-Q` list without being enabled by default.
+- To see the MACs actually enabled by default, run: `ssh -G server | grep '^macs '` — legacy MD5-based MACs must **not** be in that default list.
+- To see the MAC negotiated for a given connection, use a verbose connection (`ssh -vv` in Exercise 6) and look for the `MAC:` line.
 
 ---
 
