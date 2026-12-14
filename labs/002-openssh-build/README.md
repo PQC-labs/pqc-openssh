@@ -28,18 +28,18 @@ Phase 1:
 
 ## Deployment
 
-If the Lab 001 containers are still running, stop them first (`docker compose down` in `labs/001-docker-laboratory/`): both labs publish the server on host port 2222, so they cannot run at the same time.
+This lab publishes its server on **host port 2225** (inside the container, `sshd` still listens on port 2222). Lab 001 uses host port 2222, so both labs can even run at the same time, and their SSH host-key entries in `known_hosts` never collide.
 
 First, we build the image using the script: ./build-openssh.sh
 
 The build script generates the shared lab keys if needed (`scripts/generate-keys.sh`) and syncs `authorized_keys` into `./keys/` before building — the private key is never shipped in the repository.
 
-Then we start the container in detached mode, publishing the compiled `sshd` on host port 2222: ./run-sshd.sh
+Then we start the container in detached mode, publishing the compiled `sshd` (listening on container port 2222) on host port 2225: ./run-sshd.sh
 
 From the repository root, connect to the compiled server with the shared lab key:
 
 ```bash
-ssh -p 2222 -i docker/keys/id_ed25519 researcher@localhost
+ssh -p 2225 -i docker/keys/id_ed25519 researcher@localhost
 ```
 
 To compare the compiled client with the packaged baseline from Lab 001, list the key exchange algorithms of both builds:
@@ -61,7 +61,7 @@ See the documentation in docs/labs/002-openssh-build/README_002-openssh-build.md
 The experiment was successfully validated with:
 
 - OpenSSH compiled from source
-- Custom sshd running on port 2222
+- Custom sshd running inside the container on port 2222, published on host port 2225
 - researcher user authentication
 - ED25519 public key authentication
 
@@ -75,7 +75,7 @@ The server uses:
 
 - Ubuntu 24.04 base
 - OpenSSH 10.0p2 compiled from source under `/opt/openssh` (client and server binaries in the same image)
-- Compiled `sshd` published on host port 2222 by `run-sshd.sh`
+- Compiled `sshd` published on host port 2225 by `run-sshd.sh` (container port 2222)
 - Public key authentication with the shared lab key (generated locally, see Shared Resources)
 
 ---

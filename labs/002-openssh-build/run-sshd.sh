@@ -3,7 +3,9 @@ set -e
 
 IMAGE=pqc_lab002-openssh-build
 CONTAINER=pqc_lab002-openssh-build
-HOST_PORT=2222
+# Host port 2225 (container port 2222): distinct from Lab 001's host port 2222
+# so both labs can coexist and their known_hosts entries do not collide.
+HOST_PORT=2225
 
 echo "[+] Starting OpenSSH laboratory container (sshd on port ${HOST_PORT})"
 

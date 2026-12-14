@@ -159,10 +159,10 @@ This guarantees the server always starts with valid host keys.
 
 The shared lab ED25519 key pair (`docker/keys/`, generated locally with `scripts/generate-keys.sh`) was reused.
 
-With the container started by `run-sshd.sh` (published on host port 2222), authentication from the repository root was verified using:
+With the container started by `run-sshd.sh` (`sshd` listening on container port 2222, published on host port 2225 — a different host port from Lab 001's 2222 so that both labs can coexist and their `known_hosts` entries do not collide), authentication from the repository root was verified using:
 
 ssh \
-    -p 2222 \
+    -p 2225 \
     -i docker/keys/id_ed25519 \
     researcher@localhost
 

@@ -14,13 +14,7 @@ On first run, generate the shared lab SSH keys from the repository root (they ar
 ./scripts/generate-keys.sh
 ```
 
-Stop the Lab 001 containers if they are still running — both labs publish their server on host port 2222, so they cannot run at the same time:
-
-```bash
-cd labs/001-docker-laboratory
-docker compose down
-cd ..
-```
+This lab's server is published on **host port 2225** (inside the container, `sshd` listens on port 2222, as the log lines below show). Lab 001 uses host port 2222, so the two labs do not collide and can even run at the same time — there is no need to stop Lab 001 first.
 
 Then, from this lab's directory, build the image (this compiles OpenSSH from source, so the first build takes a while) and start the server:
 
@@ -39,13 +33,7 @@ Server listening on 0.0.0.0 port 2222.
 Server listening on :: port 2222.
 ```
 
-**Host-key note:** Lab 001 and Lab 002 both publish their server on `localhost:2222`, but each image has its own host key. After switching labs, SSH may therefore report `REMOTE HOST IDENTIFICATION HAS CHANGED!` for `[localhost]:2222` — this is expected in this laboratory (not an attack), because the server behind the same address is now a different container. Remove the stale entry and reconnect:
-
-```bash
-ssh-keygen -f ~/.ssh/known_hosts -R '[localhost]:2222'
-```
-
-Then accept the new host key on the next connection (you can verify the fingerprint beforehand with `docker exec pqc_lab002-openssh-build /opt/openssh/bin/ssh-keygen -lf /opt/openssh/etc/ssh_host_ed25519_key.pub`).
+**Why a different host port?** Each lab image has its own SSH host key, and `known_hosts` stores keys by address *and port*. If two labs shared the same published port (e.g. both on `localhost:2222`), alternating between them would trigger `REMOTE HOST IDENTIFICATION HAS CHANGED!` and you'd have to remove entries from `~/.ssh/known_hosts` every time you switch labs. Giving each lab its own host port (Lab 001: 2222, Lab 002: 2225) makes their `known_hosts` entries coexist — no cleanup needed.
 
 **Context reminder:** `docker exec …` commands are run from the **host**, never from inside a container (there is no `docker` CLI inside). These exercises say explicitly where each command runs.
 
@@ -168,7 +156,7 @@ docker run --rm pqc_lab001-openssh-client ssh -G localhost | grep -E '^(ciphers|
 From the **host**, in this lab's directory, connect with the shared lab key:
 
 ```bash
-ssh -p 2222 -i ../../docker/keys/id_ed25519 researcher@localhost
+ssh -p 2225 -i ../../docker/keys/id_ed25519 researcher@localhost
 whoami
 exit
 ```
@@ -182,14 +170,14 @@ docker exec pqc_lab002-openssh-build cat /opt/openssh/etc/sshd_config
 ```
 
 **What to check:**
-- `Port 2222`, `PermitRootLogin no`, `PasswordAuthentication no`, `PubkeyAuthentication yes`, `AllowUsers researcher` — the same policy as Lab 001.
+- `Port 2222` (inside the container; `run-sshd.sh` publishes it on host port 2225), `PermitRootLogin no`, `PasswordAuthentication no`, `PubkeyAuthentication yes`, `AllowUsers researcher` — the same policy as Lab 001.
 - Differences from Lab 001's `/etc/ssh/sshd_config`: `HostKey /opt/openssh/etc/ssh_host_ed25519_key` and `Subsystem sftp /opt/openssh/libexec/sftp-server` point into the compiled prefix.
 
 ---
 
 ## Exercise 6 – Negotiate with the compiled client
 
-Your host's own `ssh` is some other build, so to test the *compiled* client, run a throwaway client container from the Lab 002 image. The shared private key is mounted read-only at `/keys` (the same pattern as Lab 001; the key is never baked into the image), and `--network host` lets it reach the published port 2222 on `localhost`.
+Your host's own `ssh` is some other build, so to test the *compiled* client, run a throwaway client container from the Lab 002 image. The shared private key is mounted read-only at `/keys` (the same pattern as Lab 001; the key is never baked into the image), and `--network host` lets it reach the published port 2225 on `localhost`.
 
 From the **host**, in this lab's directory:
 
@@ -197,7 +185,7 @@ From the **host**, in this lab's directory:
 docker run --rm -it --network host \
     -v "$PWD/../../docker/keys:/keys:ro" \
     pqc_lab002-openssh-build \
-    /opt/openssh/bin/ssh -vv -p 2222 -i /keys/id_ed25519 researcher@localhost
+    /opt/openssh/bin/ssh -vv -p 2225 -i /keys/id_ed25519 researcher@localhost
 ```
 
 **What to check in the verbose output:**
@@ -218,7 +206,7 @@ Now repeat the connection with Lab 001's packaged client against the **same** co
 docker run --rm -it --network host \
     -v "$PWD/../../docker/keys:/keys:ro" \
     pqc_lab001-openssh-client \
-    ssh -vv -p 2222 -i /keys/id_ed25519 researcher@localhost
+    ssh -vv -p 2225 -i /keys/id_ed25519 researcher@localhost
 ```
 
 **What to check:**
