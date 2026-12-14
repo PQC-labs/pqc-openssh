@@ -1,4 +1,4 @@
-# Experiment 001 – Docker OpenSSH Laboratory
+# Lab 001 – Docker OpenSSH Laboratory
 
 ## Objective
 

@@ -1,4 +1,4 @@
-## Experiment 002 — Building OpenSSH 10.0p2 from Source
+## Lab 002 — Building OpenSSH 10.0p2 from Source
 
 Project: PQC OpenSSH Laboratory
 

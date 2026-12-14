@@ -1,4 +1,4 @@
-# Experiment 002 - OpenSSH Build Laboratory
+# Lab 002 - OpenSSH Build Laboratory
 
 ## Objective
 

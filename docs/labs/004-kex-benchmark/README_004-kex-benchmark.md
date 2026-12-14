@@ -1,4 +1,4 @@
-# Experiment 004 – Benchmark of Native Post-Quantum Key Exchange Algorithms
+# Lab 004 – Benchmark of Native Post-Quantum Key Exchange Algorithms
 
 ## Objective
 

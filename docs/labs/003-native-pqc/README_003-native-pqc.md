@@ -1,4 +1,4 @@
-# Experiment 003 - Native Post-Quantum Cryptography in OpenSSH
+# Lab 003 - Native Post-Quantum Cryptography in OpenSSH
 
 ## Objective
 

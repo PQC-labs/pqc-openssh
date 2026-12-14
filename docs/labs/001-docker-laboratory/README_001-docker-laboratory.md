@@ -1,4 +1,4 @@
-# Experiment 001 – Build a Reproducible Docker Laboratory for OpenSSH
+# Lab 001 – Build a Reproducible Docker Laboratory for OpenSSH
 
 ## Objective
 

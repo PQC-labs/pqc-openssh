@@ -1,4 +1,4 @@
-# Experiment 004 – Native PQC Key Exchange Benchmark
+# Lab 004 – Native PQC Key Exchange Benchmark
 
 ## Objective
 

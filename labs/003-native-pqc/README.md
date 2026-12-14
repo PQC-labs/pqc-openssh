@@ -1,4 +1,4 @@
-# Experiment 003 - Native PQC in OpenSSH
+# Lab 003 - Native PQC in OpenSSH
 
 ## Objective
 
