@@ -65,11 +65,17 @@ From inside the client container, check the client version:
 ssh -V
 ```
 
-From inside the server container, check the server version:
+Check the server version in one of these two ways, depending on where you are:
+
+- From the **host** (in this lab's directory):
 
 ```bash
 docker compose exec server /usr/sbin/sshd -V
-# or, once connected to the server:
+```
+
+- Or, once connected to the server over SSH (Exercise 1), from inside the server:
+
+```bash
 /usr/sbin/sshd -V
 ```
 
@@ -199,11 +205,21 @@ ssh -i /keys/id_ed25519 root@server
 
 ## Exercise 9 – Inspect the server configuration
 
-From inside the server container, read the active SSH daemon configuration:
+Read the active SSH daemon configuration in one of these two ways, depending on where you are:
+
+- From the **host** (in this lab's directory):
 
 ```bash
 docker compose exec server cat /etc/ssh/sshd_config
 ```
+
+- Or, once connected to the server over SSH (Exercise 1), from inside the server:
+
+```bash
+cat /etc/ssh/sshd_config
+```
+
+The `docker` CLI exists only on the host, not inside the containers, so `docker compose exec ...` commands must be run on the host — inside the server use plain shell commands such as `cat`.
 
 **What to check:**
 - `Port 22`
