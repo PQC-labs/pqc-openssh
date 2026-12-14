@@ -168,7 +168,8 @@ docs/
 │     │     ├── README_002-openssh-build.md
 │     │     └── Exercises_002-openssh-build.md
 │     ├── 003-native-pqc/
-│     │     └── README_003-native-pqc.md
+│     │     ├── README_003-native-pqc.md
+│     │     └── Exercises_003-native-pqc.md
 │     └── 004-kex-benchmark/
 │           └── README_004-kex-benchmark.md
 │
