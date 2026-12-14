@@ -8,7 +8,13 @@ These exercises are intended for a first contact with the laboratory: connect to
 
 ## Prerequisite
 
-Both containers must be running:
+On first run, generate the shared lab SSH keys from the repository root (they are created locally and not shipped in the repository):
+
+```bash
+./scripts/generate-keys.sh
+```
+
+Both containers must be running (from this lab directory):
 
 ```bash
 docker compose up -d

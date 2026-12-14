@@ -84,6 +84,12 @@ git clone https://github.com/PQC-labs/pqc-openssh.git
 cd pqc-openssh
 ```
 
+Generate the shared lab SSH keys (once — they are created locally and not shipped in the repository):
+
+```bash
+./scripts/generate-keys.sh
+```
+
 Run one of the experiments:
 
 ```bash
@@ -166,7 +172,8 @@ docs/
 │           └── README_004-kex-benchmark.md
 │
 └── scripts/
-      └── Baseline-Collection.md
+      ├── Baseline-Collection.md
+      └── Generate-Keys.md
 
 ```
 

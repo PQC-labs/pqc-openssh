@@ -8,7 +8,13 @@ The experiment focuses on observing and validating the negotiated key exchange a
 
 ## Running the Laboratory
 
-From the experiment directory:
+First, generate the shared lab SSH keys (once, from the repository root; they are not shipped in the repository):
+
+```bash
+../../scripts/generate-keys.sh
+```
+
+Then, from the experiment directory:
 
 ```bash
 docker compose up -d

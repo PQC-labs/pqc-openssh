@@ -27,6 +27,9 @@ Phase 1:
 ## Deployment
 
 First, we build the image using the script: ./build-openssh.sh
+
+The build script generates the shared lab keys if needed (`scripts/generate-keys.sh`) and syncs `authorized_keys` into `./keys/` before building — the private key is never shipped in the repository.
+
 Then we create the container: ./run-sshd.sh
 
 See the documentation in docs/labs/002-openssh-build/README_002-openssh-build.md for the results and the issues encountered.
@@ -68,7 +71,7 @@ SSH credentials are stored outside the experiment under:
 docker/keys/
 ```
 
-This directory is shared with other experiments in the repository.
+This directory is shared with other experiments in the repository. The keys are generated locally with `scripts/generate-keys.sh` (git-ignored); this experiment syncs `authorized_keys` into its own `./keys/` directory at build time.
 
 ## Related Documentation
 

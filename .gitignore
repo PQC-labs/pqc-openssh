@@ -24,3 +24,10 @@ labs/004-kex-benchmark/results/processed/*
 
 labs/004-kex-benchmark/results/raw/*
 !labs/004-kex-benchmark/results/raw/.gitkeep
+
+
+# Lab SSH keys (generated locally by scripts/generate-keys.sh)
+docker/keys/id_ed25519
+docker/keys/id_ed25519.pub
+docker/keys/authorized_keys
+labs/002-openssh-build/keys/authorized_keys

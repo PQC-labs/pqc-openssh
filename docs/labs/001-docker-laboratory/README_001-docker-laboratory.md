@@ -45,6 +45,10 @@ Docker Network (pqc-net)
 
 ## Start
 
+Generate the shared lab keys first (once):
+
+../../scripts/generate-keys.sh
+
 docker compose up -d
 
 ## Check Status

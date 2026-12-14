@@ -43,6 +43,12 @@ docker compose build
 
 ## Start
 
+Generate the shared lab SSH keys first (once, from the repository root):
+
+```bash
+../../scripts/generate-keys.sh
+```
+
 ```
 docker compose up -d
 ```

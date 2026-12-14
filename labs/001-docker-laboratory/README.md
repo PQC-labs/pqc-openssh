@@ -53,7 +53,13 @@ docker/
 
 ## Running the Laboratory
 
-From the experiment directory:
+First, generate the shared lab SSH keys (once, from the repository root; the keys are not shipped in the repository):
+
+```bash
+../../scripts/generate-keys.sh
+```
+
+Then, from the experiment directory:
 
 ```bash
 docker compose up -d
@@ -120,7 +126,7 @@ SSH credentials are stored outside the experiment under:
 docker/keys/
 ```
 
-This directory is shared with other experiments in the repository.
+This directory is shared with other experiments in the repository. The key pair is generated locally with `scripts/generate-keys.sh` and is covered by `.gitignore` — the private key is never shipped in the repository.
 
 ---
 
